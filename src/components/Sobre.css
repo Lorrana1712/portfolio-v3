@@ -1,0 +1,42 @@
+.sobre { background: var(--bg2); }
+
+.reveal {
+  max-width: 1160px; margin: 0 auto;
+  opacity: 0; transform: translateY(44px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+.reveal.revealed { opacity: 1; transform: none; }
+
+.sobre__grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.sobre__card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 44px 32px;
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease), border-color 0.3s, background 0.3s;
+}
+.revealed .sobre__card { opacity: 1; transform: none; }
+.sobre__card:hover {
+  border-color: rgba(0,207,255,0.28);
+  background: rgba(0,207,255,0.035);
+  transform: translateY(-6px) !important;
+}
+
+.sobre__icon { font-size: 40px; margin-bottom: 22px; }
+
+.sobre__card-title {
+  font-family: var(--font-head); font-size: 18px; font-weight: 700;
+  color: var(--text); margin-bottom: 13px;
+}
+.sobre__card-body {
+  font-size: 15px; line-height: 1.75;
+  color: var(--muted); font-weight: 300;
+}
+
+@media (max-width: 768px) { .sobre__grid { grid-template-columns: 1fr; } }

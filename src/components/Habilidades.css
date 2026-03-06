@@ -1,0 +1,37 @@
+.hab { background: var(--bg); }
+
+.hab__grid {
+  display: grid; grid-template-columns: repeat(2,1fr); gap: 16px;
+}
+
+.hab__card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px 32px;
+  opacity: 0; transform: translateY(22px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease), border-color 0.3s;
+}
+.revealed .hab__card { opacity: 1; transform: none; }
+.hab__card:hover { border-color: rgba(0,207,255,0.22); transform: translateY(-3px) !important; }
+
+.hab__head {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+}
+.hab__icon { font-size: 22px; }
+.hab__name {
+  font-family: var(--font-head); font-size: 16px;
+  font-weight: 600; color: var(--text); flex: 1;
+}
+.hab__pct {
+  font-family: var(--font-head); font-size: 14px; font-weight: 700;
+}
+
+.hab__track {
+  height: 4px; background: rgba(255,255,255,0.06);
+  border-radius: 99px; overflow: hidden;
+}
+.hab__fill {
+  height: 100%; border-radius: 99px;
+  transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 768px) { .hab__grid { grid-template-columns: 1fr; } }
